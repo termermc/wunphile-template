@@ -59,6 +59,15 @@ You can now deploy the site to Cloudflare Workers by running `node --run deploy`
 
 To set up automatic deployment, import your repository into Cloudflare Workers and set `node --run build` as your build command, and `node --run deploy` as your deploy command.
 
+You should also add the `_redirects` redirect mode in [index.ts](index.ts):
+
+```typescript
+const ssg = new Wunphile(import.meta.url)
+
+// Add this:
+ssg.overrideRedirectModes(['html', '_redirects'])
+```
+
 # IDE Integration
 
 Wunphile uses ES6 template literals for composing HTML.
